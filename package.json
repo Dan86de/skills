@@ -15,7 +15,7 @@
     "link": "./scripts/link-skills.sh",
     "list": "./scripts/list-skills.sh",
     "prepare": "[ -n \"$CI\" ] || git config core.hooksPath .githooks",
-    "test": "node --test skills/"
+    "test": "node --test 'skills/**/*.test.mjs'"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^0.7.0",
