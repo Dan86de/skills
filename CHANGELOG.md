@@ -1,5 +1,12 @@
 # dan86de-skills
 
+## 0.16.10
+
+### Patch Changes
+
+- [#64](https://github.com/Dan86de/skills/pull/64) [`ecb611d`](https://github.com/Dan86de/skills/commit/ecb611d5ebf4de37eb8f68790b1f91ca160e60df) Thanks [@Dan86de](https://github.com/Dan86de)! - New in-progress skill write-vision mines a project's ADRs, manual and history into `spec/vision.md`, an accept/resist test stress-tested with hypotheticals.
+  The file contract now lets write-vision write `spec/vision.md` after approval, adds `docs/adr/`, and says no skill edits an ADR.
+
 ## 0.16.9
 
 ### Patch Changes
