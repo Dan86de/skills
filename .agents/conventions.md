@@ -150,19 +150,20 @@ A skill that reads tries the home first, then the fallbacks, so existing repos k
 | `AGENTS.md` | yes | the user | review-change, prove-change, every harness but Claude Code | none |
 | `CLAUDE.md` | yes | the user | review-change, prove-change, Claude Code | none |
 | `.gitignore` (the `.scratch/` line) | yes | the user | git | none |
-| `spec/vision.md` | yes | the user | interview, write-spec | none |
-| `spec/glossary.md` | yes | the user, and interview adds the terms a session coins | interview, write-spec, review-change, pr-brief, recohere | `GLOSSARY.md`, `CONTEXT.md` |
-| `spec/features/<slug>/decisions.md` | yes | interview | write-spec | none |
+| `spec/vision.md` | yes | the user, and write-vision after the user approves its text | interview, write-spec, write-vision | none |
+| `spec/glossary.md` | yes | the user, and interview adds the terms a session coins | interview, write-spec, review-change, pr-brief, recohere, write-vision | `GLOSSARY.md`, `CONTEXT.md` |
+| `docs/adr/` | yes | the user | recohere, write-vision | none |
+| `spec/features/<slug>/decisions.md` | yes | interview | write-spec, write-vision | none |
 | `spec/features/<slug>/spec.md` | yes | write-spec | write-slices, implement-slice, pr-brief, prove-change | none |
 | `spec/features/<slug>/slices.json` | yes | write-slices | implement-slice | none |
 | `.agents/coding-standards.md` | yes | codify | review-change, pr-brief, codify | `CODING_STANDARDS.md` |
 | `.agents/skills/verify/` | yes | make-verify | write-spec, write-slices, implement-slice, prove-change | a harness skills folder |
 | `.claude/settings.json` | yes | run-feature, seeded only when absent | Claude Code | none |
-| `docs/manual/` | yes | make-verify, implement-slice | the verify skill, prove-change | none |
+| `docs/manual/` | yes | make-verify, implement-slice | the verify skill, prove-change, write-vision | none |
 | `.git/run-feature/<slug>.git` | no | run-feature, deleted on a clean finish | run-feature | none |
 | `.run-feature/pr.json` | no | run-feature and the sessions it runs, deleted on a clean finish | run-feature, implement-slice, pr-brief | none |
 | `.git/info/exclude`, its `/.run-feature/` line | no | run-feature, kept so a re-kick's tree stays clean | git | none |
-| `.scratch/` | no | verify runs, explore maps, interview trees, recohere reports, prove-change worktrees | the skill that wrote it | none |
+| `.scratch/` | no | verify runs, explore maps, interview trees, recohere reports, prove-change worktrees, write-vision evidence sheets | the skill that wrote it | none |
 
 Rules:
 
@@ -170,7 +171,8 @@ Rules:
 - `.scratch/` holds what a run produced, git-ignored and safe to delete.
 - Git trailers stay the source of truth for progress; no skill writes state into `spec/`.
 - `<slug>` is lowercase kebab-case, one per feature, and names the feature folder and the branch `slices/<slug>`.
-- Skills never write `spec/vision.md`: it is the user's, and a skill proposes changes in its reply.
+- Only write-vision writes `spec/vision.md`, and only text the user approved; any other skill proposes vision changes in its reply.
+- No skill edits an ADR in `docs/adr/`: a decision log is append-only, so a skill proposes a new ADR in its reply instead.
 - Only interview writes `spec/glossary.md`, adding the terms a confirmed session coined and rewriting a term already there instead of defining it twice; any other skill proposes glossary changes in its reply.
 - A skill never invents a new top-level path; add it to this table first.
 - `CLAUDE.md` imports `AGENTS.md` with `@AGENTS.md`, because Claude Code does not read `AGENTS.md` on its own.

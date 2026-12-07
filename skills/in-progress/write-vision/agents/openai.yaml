@@ -1,0 +1,6 @@
+interface:
+  display_name: "Write Vision"
+  short_description: "Mine and stress-test a project's vision"
+
+policy:
+  allow_implicit_invocation: false
