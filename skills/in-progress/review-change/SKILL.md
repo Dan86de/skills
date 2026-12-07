@@ -5,7 +5,7 @@ description: Review a change against the repo's own coding standards in a fresh 
 
 The implementer makes it work, this skill makes it good, in a context that did not write it.
 The reviewer's default output is a **fix**; it reports only what it may not fix.
-It judges standards and **fit** with the rest of the codebase, not the spec, and passes on a bug only as a question.
+It judges standards, **fit** with the rest of the codebase and the project's **vision**, not the spec, and passes on a bug only as a question.
 
 Arguments: an optional fixed point, an optional `--no-check`, then optional standards paths.
 
@@ -21,6 +21,7 @@ Arguments: an optional fixed point, an optional `--no-check`, then optional stan
 2. **Find the standards**, all of them, in precedence order: paths passed as arguments, `.agents/coding-standards.md`, `CODING_STANDARDS.md`, `CONTRIBUTING.md` and any other doc on how to write code here (not a user manual, product doc, or brand guide).
    Also collect the linter, formatter and type-checker configs the project's check command uses (not build or test-runner configs), and every `AGENTS.md` and `CLAUDE.md` at the root or in a touched directory.
    Find the glossary too, `spec/glossary.md` (else `GLOSSARY.md` or `CONTEXT.md`), which the reviewer judges a **Drifted term** against.
+   Find the vision, `spec/vision.md`, whose test the reviewer applies to the change as a whole.
    No standards at all is normal: the review runs on the baseline.
 
 3. **Run one reviewer** in a fresh subagent, passing everything below the line in [references/reviewer-brief.md](references/reviewer-brief.md) with placeholders filled and paths absolute.

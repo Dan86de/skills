@@ -150,7 +150,7 @@ A skill that reads tries the home first, then the fallbacks, so existing repos k
 | `AGENTS.md` | yes | the user | review-change, prove-change, every harness but Claude Code | none |
 | `CLAUDE.md` | yes | the user | review-change, prove-change, Claude Code | none |
 | `.gitignore` (the `.scratch/` line) | yes | the user | git | none |
-| `spec/vision.md` | yes | the user, and write-vision after the user approves its text | interview, write-spec, write-vision | none |
+| `spec/vision.md` | yes | the user, and write-vision after the user approves its text | interview, write-spec, review-change, write-vision | none |
 | `spec/glossary.md` | yes | the user, and interview adds the terms a session coins | interview, write-spec, review-change, pr-brief, recohere, write-vision | `GLOSSARY.md`, `CONTEXT.md` |
 | `docs/adr/` | yes | the user | recohere, write-vision | none |
 | `spec/features/<slug>/decisions.md` | yes | interview | write-spec, write-vision | none |

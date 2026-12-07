@@ -18,6 +18,7 @@ Changed files:
 **Standards**, highest precedence first: `<standards-paths, or "none">`.
 **Agent instructions**, for coding rules only: `<agent-instruction-paths, or "none">`.
 **Glossary**, the names a **Drifted term** is judged against: `<glossary-path, or "none">`.
+**Vision**, the test the change as a whole is judged against: `<vision-path, or "none">`.
 **Baseline**: `<skill-dir>/references/baseline.md`.
 The repo's rules beat it wherever they disagree.
 **Checkers**: `<checker-config-paths>`.
@@ -43,10 +44,17 @@ Report instead: anything across files or needing a new shared module, any test c
 The project's checks run after you, so leave them to that step.
 Never stage, commit, or push.
 
+## Vision
+
+With a vision, read it whole, then judge what the change adds or makes possible against its `Not doing` items and `The test`.
+Never fix a vision finding: report it, naming the bold principle or non-goal as the rule, and point at the line that does the thing the vision decides.
+A change the vision does not reach gets no finding; a change it reaches but does not decide is a question starting `vision undecided:`, for the write-vision skill to settle.
+Never propose new vision text.
+
 ## Severity
 
-- `blocks`: a test lie in a test that is the only proof of the behaviour its own name describes, or a breach of a rule the standards state as a must or a never
-- `judgement`: any other standards or baseline finding
+- `blocks`: a test lie in a test that is the only proof of the behaviour its own name describes, a breach of a rule the standards state as a must or a never, or a change that does what a vision `Not doing` item refuses or what `The test` says to resist
+- `judgement`: any other standards or baseline finding, and a change that pulls against a vision principle the test does not decide
 - `question`: anything you cannot settle from the code; a suspected bug is a question starting `possible bug:`
 
 A coding rule taken from an agent instruction file also gets one `judgement` line saying it belongs in a standards file.
@@ -58,7 +66,7 @@ If it runs long, drop the lowest-value `judgement` lines and end `Open` with `- 
 
 ```text
 Review: <fixed-point>..working tree, <n> files
-Standards read: <paths, or "baseline only">
+Standards read: <paths, the vision's included, or "baseline only">
 
 Fixed:
 - <file:line> - <rule or smell> - <what changed>
