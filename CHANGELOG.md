@@ -1,5 +1,12 @@
 # dan86de-skills
 
+## 0.16.11
+
+### Patch Changes
+
+- [`5000db4`](https://github.com/Dan86de/skills/commit/5000db463f27d2ec382ab184bee57c33c9116657) Thanks [@Dan86de](https://github.com/Dan86de)! - review-change now reads `spec/vision.md` and judges the change as a whole against it: doing what a `Not doing` item refuses or what `The test` resists is a `blocks` finding, pulling against a principle is a `judgement`, and a change the vision reaches but does not decide is a `vision undecided:` question for write-vision.
+  Vision findings are reported, never fixed.
+
 ## 0.16.10
 
 ### Patch Changes
